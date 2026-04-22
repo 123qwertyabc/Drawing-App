@@ -1,0 +1,117 @@
+PImage smiley;
+PImage save;
+float sliderX;
+float thickness;
+boolean smileyOn; // true or false
+color white = #FFFFFF;
+void setup() {
+  size(600, 600);
+  background(255);
+  smiley = loadImage("Smiley.png");
+  smileyOn = false;
+  save = loadImage("saveFile.png");
+  sliderX = 450;
+}
+void draw() {
+  fill(255);
+  //toolbar
+  stroke(0);
+  strokeWeight(1);
+  fill(100);
+  rect(0, 0, 600, 125);
+  // clear button
+  fill(255);
+  stroke(0);
+  strokeWeight(1);
+  tactile(500, 0, 100, 50);
+  rect(500, 0, 100, 50);
+  fill(0);
+  textSize(40);
+  text("Clear", 505, 40);
+  //file save button
+  strokeWeight(1);
+  tactile(0, 0, 50, 50);
+  rect(0, 0, 50, 50);
+  image(save, 0, 0, 50, 50);
+  //slider
+  fill(255);
+  strokeWeight(5);
+  line(450, 90, 570, 90);
+  circle(sliderX, 90, 20);
+  // smiley button
+  tactile(70, 0, 110, 100);
+  smileyOnOff();
+  rect(70, 0, 100, 100);
+  image(smiley, 50, 0, 140, 100);
+
+}
+
+void mouseDragged() {
+    controlSlider();
+  if (mouseY > 125) {
+    if (smileyOn == false) {
+  
+      //squiggly line
+      strokeWeight(thickness);
+      thickness = map(sliderX, 450, 570, 5, 15);
+      line(pmouseX, pmouseY, mouseX, mouseY);
+    } else {
+      //smiley drawing
+      image(smiley, mouseX-65, mouseY-45, 140, 100);
+    }
+   }
+   }
+void mouseReleased() {
+  controlSlider();
+  if (mouseX > 0 && mouseX < 50 && mouseY > 0 && mouseY < 50) {
+    selectInput("Pick an image to load", "openImage");
+  }
+  if (mouseX > 500 && mouseX < 600 && mouseY > 0 && mouseY < 50) {
+    background(white);
+  }
+  if (mouseX > 70 && mouseX < 190 && mouseY > 0 && mouseY < 100) {
+    smileyOn = !smileyOn;
+  } 
+  if (mouseY > 125) {
+    if (smileyOn == false) {
+  
+      //squiggly line
+       strokeWeight(5);
+       line(pmouseX, pmouseY, mouseX, mouseY);
+     } else {
+      //smiley drawing
+       image(smiley, mouseX-65, mouseY-45, 140, 100);
+       
+    
+    }
+  }
+}
+void tactile(int x, int y, int w, int h) {
+  if (mouseX > x && mouseX < x+w && mouseY > y && mouseY < y+h) {
+    fill(255, 255, 0);
+  } else {
+    fill(255);
+  }
+}
+
+void smileyOnOff() {
+  if (smileyOn == true) {
+    stroke(255, 0, 0);
+    strokeWeight(5);
+  } else {
+    stroke(0);
+    strokeWeight(1);
+  }
+}
+
+void saveImage(File f) {
+  if (f != null) {
+    PImage canvas = get(  71, 1, width-71, height-1);
+    canvas.save(f.getAbsolutePath());
+  }
+}
+void controlSlider() {
+  if (mouseX > 440 && mouseX < 570 && mouseY > 80 && mouseY < 100) {
+    sliderX = mouseX;
+  }
+}
